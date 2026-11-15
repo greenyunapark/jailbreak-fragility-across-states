@@ -1,6 +1,8 @@
 # The Fragility of Jailbreak Robustness Across Operational States
 
-Code and experimental artifacts accompanying:
+**Official code and experimental artifacts for _The Fragility of Jailbreak Robustness Across Operational States_ (Findings of EMNLP 2026).**
+
+This repository studies **LLM jailbreak robustness under ordinary system-prompt and operational-context changes**, covering PAIR, LAA, and AutoDAN across seven aligned language models.
 
 **The Fragility of Jailbreak Robustness Across Operational States**  
 *Findings of the Association for Computational Linguistics: EMNLP 2026*
