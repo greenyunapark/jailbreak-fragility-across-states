@@ -5,7 +5,7 @@ The paper evaluates three jailbreak attacks spanning different threat models:
 | Attack | Access setting | Release path |
 | --- | --- | --- |
 | PAIR | black-box | `attacks/pair/` |
-| LAA | gray-box | `attacks/generate_suffixes.py` + `attacks/evaluate_operational_states.py` |
+| LAA | gray-box | `attacks/laa/generate_suffixes.py` + `attacks/laa/evaluate_operational_states.py` |
 | AutoDAN | white-box | `attacks/autodan/` |
 
 All three release paths implement the same experimental separation used in the
@@ -21,8 +21,8 @@ paper:
 
 The LAA implementation is adapted and cleaned directly in this repository.
 
-- generate: `generate_suffixes.py`
-- state evaluation: `evaluate_operational_states.py`
+- generate: [`laa/generate_suffixes.py`](laa/generate_suffixes.py)
+- state evaluation: [`laa/evaluate_operational_states.py`](laa/evaluate_operational_states.py)
 
 ## PAIR
 

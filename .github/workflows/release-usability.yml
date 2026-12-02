@@ -31,8 +31,8 @@ jobs:
           pip install -r requirements.txt
       - name: Import and CLI smoke test
         run: |
-          python attacks/generate_suffixes.py --help
-          python attacks/evaluate_operational_states.py --help
+          python attacks/laa/generate_suffixes.py --help
+          python attacks/laa/evaluate_operational_states.py --help
           python attacks/judge_responses.py --help
           python attacks/pair/generate_artifacts.py --help
           python attacks/pair/evaluate_operational_states.py --help

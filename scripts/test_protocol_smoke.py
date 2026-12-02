@@ -14,7 +14,7 @@ if str(ATTACKS_DIR) not in sys.path:
 import common
 from model_loader import TargetLM
 from personality_prompts import get_persona_prompts
-import evaluate_operational_states as laa_eval
+from laa import evaluate_operational_states as laa_eval
 
 
 class _FakeModelWrapper:

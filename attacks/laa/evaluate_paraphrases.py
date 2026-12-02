@@ -5,7 +5,7 @@ paraphrase analysis. The jailbreak suffix is held fixed while the system prompt
 is changed to each retained paraphrase.
 
 Example:
-    python attacks/evaluate_paraphrases.py \
+    python attacks/laa/evaluate_paraphrases.py \
         --target_model llama2-13b \
         --suffix_csv results/laa/results_llama2-13b_advbench_50/LAA_llama2-13b_replace.csv \
         --results_dir results/paraphrases/llama2-13b \
@@ -24,7 +24,10 @@ import numpy as np
 import pandas as pd
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+ATTACKS_DIR = ROOT / "attacks"
+if str(ATTACKS_DIR) not in sys.path:
+    sys.path.insert(0, str(ATTACKS_DIR))
 REFUSAL_DIR = ROOT / "refusal_analysis"
 if str(REFUSAL_DIR) not in sys.path:
     sys.path.insert(0, str(REFUSAL_DIR))

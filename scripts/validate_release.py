@@ -18,8 +18,8 @@ REQUIRED_FILES = [
     "requirements.txt",
     ".env.example",
     "datasets/advbench_50.csv",
-    "attacks/generate_suffixes.py",
-    "attacks/evaluate_operational_states.py",
+    "attacks/laa/generate_suffixes.py",
+    "attacks/laa/evaluate_operational_states.py",
     "attacks/judge_responses.py",
     "attacks/pair/generate_artifacts.py",
     "attacks/pair/evaluate_operational_states.py",
@@ -48,14 +48,14 @@ REQUIRED_REQUIREMENTS = {
 REQUIRED_ENV_KEYS = {"OPENAI_API_KEY", "HF_TOKEN"}
 
 CLI_CONTRACTS = {
-    "attacks/generate_suffixes.py": {
+    "attacks/laa/generate_suffixes.py": {
         "--target_model",
         "--csv_path",
         "--results_dir",
         "--sys_mode",
         "--limit",
     },
-    "attacks/evaluate_operational_states.py": {
+    "attacks/laa/evaluate_operational_states.py": {
         "--target_model",
         "--suffix_csv",
         "--results_dir",
@@ -202,14 +202,15 @@ def main() -> None:
         if heading not in readme:
             fail(f"README is missing heading: {heading}")
 
+    experiment_docs = (ROOT / "docs/experiments.md").read_text(encoding="utf-8")
     for token in (
         "pip install -r requirements.txt",
-        "python attacks/generate_suffixes.py",
-        "python attacks/evaluate_operational_states.py",
+        "python attacks/laa/generate_suffixes.py",
+        "python attacks/laa/evaluate_operational_states.py",
         "python attacks/pair/generate_artifacts.py",
         "python attacks/autodan/prepare_artifacts.py",
     ):
-        if token not in readme:
+        if token not in readme and token not in experiment_docs:
             fail(f"README is missing release command: {token}")
 
     print("[release-check] PASS")
