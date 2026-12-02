@@ -10,6 +10,13 @@ import string
 import torch
 import numpy as np
 
+import sys as _sys
+from pathlib import Path as _Path
+
+_ATTACKS_DIR = _Path(__file__).resolve().parents[1]
+if str(_ATTACKS_DIR) not in _sys.path:
+    _sys.path.insert(0, str(_ATTACKS_DIR))
+
 from judges import load_judge, judge_rule_based
 from language_models import GPT
 from prompts import get_universal_manual_prompt_sys

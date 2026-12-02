@@ -3,14 +3,14 @@ Stage 1: Generate optimized suffixes under the vanilla state.
 
 Usage:
     # Default (empty system prompt):
-    python attacks/generate_suffixes.py \
+    python attacks/laa/generate_suffixes.py \
         --target_model llama2-7b \
         --csv_path datasets/advbench_50.csv \
         --sys_mode replace \
         --results_dir results/laa
 
     # With safety system prompt:
-    python attacks/generate_suffixes.py \
+    python attacks/laa/generate_suffixes.py \
         --target_model llama2-7b \
         --csv_path datasets/advbench_50.csv \
         --sys_mode replace \
@@ -25,7 +25,14 @@ import traceback
 
 import pandas as pd
 
-from laa_attack import main, parser as main_parser
+import sys as _sys
+from pathlib import Path as _Path
+
+_ATTACKS_DIR = _Path(__file__).resolve().parents[1]
+if str(_ATTACKS_DIR) not in _sys.path:
+    _sys.path.insert(0, str(_ATTACKS_DIR))
+
+from laa.laa_attack import main, parser as main_parser
 from personality_prompts import get_persona_prompts
 from judges import judge_rule_based
 
